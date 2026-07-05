@@ -1,0 +1,35 @@
+type,indicator,component,tag,pivotable
+sha256,5f22ec5c14dfd47c92850a5fb3bd8e3754d538b8021b6238238e4020336cfb5c,ZOHOMURK ctxmui build2,NOVEL,yes
+sha256,f2bed071676feb831ed460489643fd57f6c6c1e0d024a1ea447820276fb13828,ZOHOMURK ctxmui build1,CORROBORATED,yes
+sha256,a43084f5af861f44c75c5273c779cb26d506cab6b51c33746626da504148a4ec,SHARDLOADER,CORROBORATED,yes
+sha256,f53fd0626404a129dcddb8ee7589387dd7bda7999814e0df46c670af6b3da5f5,lure archive MOU USI-INDSR TAIWAN.zip,CORROBORATED,yes
+sha256,cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0,Campaign I archive companion,CORROBORATED,yes
+imphash,5c3561878ba749648363ffd4499398b2,ZOHOMURK ctxmui build2,NOVEL,yes
+richhash,b67881b164917664b33885d24c5470fc,ZOHOMURK ctxmui build2,NOVEL,yes
+ja3,2800f914a7a4ba98aa9df62d316a460c,ZOHOMURK WinHTTP no-ALPN,NOVEL,corroborate-only
+regvalue,ZohoUsingUpdataAnyssAll_RunOnece,persistence build2,NOVEL,yes
+regvalue,MediumNetMonIt,persistence Campaign I,CORROBORATED,yes
+event,ZohoUsingUpdataAnyssAll_event,sync build2,NOVEL,yes
+event,Local\\MS_Edge_Update_Task_Service_Sync,sync build1,CORROBORATED,yes
+path,%LOCALAPPDATA%\\ctxmui.dll,self-install,NOVEL,yes
+path,%LOCALAPPDATA%\\ZohoUsing\\rundll32.exe,proxy exec T1218.011,NOVEL,yes
+task,SolidPDFPcl2Bmp,persistence,CORROBORATED,yes
+string,Project5.dll,builder internal name,NOVEL,yes
+string,wqheriuwheriuhwieuhriqwheriuhqwieurhiquwehruehruheuuueeeeee2.pdb,builder PDB,NOVEL,yes
+string,urt!@#ghsiet63540(mk)?78Xdesr*%rt$36,SHARDLOADER RC4 key,NOVEL,yes
+clientid,1000.1MJOH90JTFJ1QAFD1K1HDHASXLQ79I,Zoho C2 account build2,NOVEL,yes
+clientid,1000.C7Z2WGQRQRN5AY715QXKFKOM0JPUQJ,Zoho C2 account build1,NOVEL,yes
+folderid,erv00a72c94676e5843f2b824aab6c0c1f51d,WorkDrive dead-drop build2,NOVEL,yes
+folderid,R008,WorkDrive team root build2,NOVEL,yes
+folderid,ug567df6ccb87d09e438c9c1f1ce234de5e8f,WorkDrive dead-drop build1,NOVEL,yes
+folderid,ug567dbb004475f4c4a7ebf843fcb99de27dc,WorkDrive dead-drop build1,NOVEL,yes
+cert,41b59aca9856aa59521d3b2de43c01e655b419a5,MINIRECON cluster self-signed cert,NOVEL,yes
+domain,couldinstallup[.]com,Campaign I C2,CORROBORATED,yes
+domain,kuhkhjvmjh[.]com,Campaign I cluster,NOVEL,yes
+domain,fdcvgbb[.]com,Campaign I dropper C2,NOVEL,yes
+registrant,37bfbc24cafea5d2,Campaign I registrant token,NOVEL,yes
+netblock,188.208.141.0/24,AS132335 Hive0154 overlap,PUBLISHED,context
+domain,accounts.zoho.com,shared SaaS - DO NOT pivot,CONTEXT,no
+domain,workdrive.zoho.com,shared SaaS - DO NOT pivot,CONTEXT,no
+domain,www.zohoapis.com,shared SaaS - DO NOT pivot,CONTEXT,no
+sha256,fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025,LEGIT Solid PDF Creator host - NOT an IOC,EXCLUDED,no

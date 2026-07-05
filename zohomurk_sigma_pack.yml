@@ -1,0 +1,122 @@
+# ZOHOMURK / Mustang Panda — Sigma pack
+# TLP:CLEAR · author: github.com/yankywilson
+# Behavioural detections. Tune field names to your pipeline; process-scope all cloud rules.
+---
+title: ZOHOMURK Run-Key Persistence (RunOnece / ZohoUsing)
+id: 9f1c0a10-0001-4a10-9f00-zohomurk0001
+status: experimental
+description: Run value using the ZohoUsing / RunOnece naming scheme (broken-English tell).
+references:
+  - docs/reverse-engineering/shardloader-zohomurk.md
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  sel_run:
+    TargetObject|contains: '\CurrentVersion\Run\'
+  sel_name:
+    TargetObject|contains:
+      - 'RunOnece'
+      - 'ZohoUsing'
+  condition: sel_run and sel_name
+level: high
+falsepositives:
+  - None known (misspelling is distinctive)
+---
+title: Relocated rundll32.exe under ZohoUsing (proxy execution)
+id: 9f1c0a10-0002-4a10-9f00-zohomurk0002
+status: experimental
+description: Legitimate rundll32.exe running from a user path under \ZohoUsing\ (T1218.011).
+tags:
+  - attack.defense_evasion
+  - attack.t1218.011
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  sel:
+    Image|endswith: '\rundll32.exe'
+  filter_legit:
+    Image|startswith:
+      - 'C:\Windows\System32\'
+      - 'C:\Windows\SysWOW64\'
+  sel_path:
+    Image|contains: '\ZohoUsing\'
+  condition: sel and not filter_legit and sel_path
+level: high
+falsepositives:
+  - None expected
+---
+title: Zoho OAuth token grant from non-browser process
+id: 9f1c0a10-0003-4a10-9f00-zohomurk0003
+status: experimental
+description: Non-browser process requesting a Zoho OAuth token then calling WorkDrive - dead-drop C2 pattern.
+tags:
+  - attack.command_and_control
+  - attack.t1102
+  - attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  sel_oauth:
+    c-uri|contains: 'accounts.zoho.com/oauth/v2/token'
+  sel_ua:
+    cs-user-agent|contains:
+      - 'Zoho-C-Uploader'
+      - 'Zoho-C-Downloader'
+      - 'Zoho API C-Client'
+      - 'Zoho Client/1.0'
+  filter_browser:
+    src_process|endswith:
+      - '\msedge.exe'
+      - '\chrome.exe'
+      - '\firefox.exe'
+      - '\iexplore.exe'
+  condition: (sel_oauth or sel_ua) and not filter_browser
+level: high
+falsepositives:
+  - Legitimate Zoho desktop integrations - confirm process parentage/signing
+---
+title: Zoho OAuth refresh storm (self-throttle behaviour)
+id: 9f1c0a10-0004-4a10-9f00-zohomurk0004
+status: experimental
+description: Abnormally high rate of OAuth token requests to Zoho from a single process (no client-side rate limit).
+tags:
+  - attack.command_and_control
+logsource:
+  category: proxy
+detection:
+  sel:
+    c-uri|contains: 'accounts.zoho.com/oauth/v2/token'
+  timeframe: 1m
+  condition: sel | count() by src_process >= 20
+level: medium
+falsepositives:
+  - Misconfigured legitimate integrations (rare)
+---
+title: DLL side-load pair - signed host loads campaign DLL
+id: 9f1c0a10-0005-4a10-9f00-zohomurk0005
+status: experimental
+description: Signed host binary sideloading a ZOHOMURK/SHARDLOADER DLL.
+tags:
+  - attack.defense_evasion
+  - attack.t1574.002
+logsource:
+  category: image_load
+  product: windows
+detection:
+  sel_host:
+    Image|endswith:
+      - '\pcl2bmp.exe'
+      - '\Project Proposal.exe'
+  sel_dll:
+    ImageLoaded|endswith:
+      - '\ctxmui.dll'
+      - '\SolidPDFCreator.dll'
+  condition: sel_host and sel_dll
+level: high
+falsepositives:
+  - Genuine Citrix/SolidPDF installs - verify DLL path (user-writable, hidden) and hash
